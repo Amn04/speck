@@ -16,7 +16,7 @@ name = "speck"
 path = "src/main.rs"
 
 [dependencies]
-speck-core = { workspace = true }
+speck-core = { version = "0.2.0", workspace = true }
 anyhow.workspace = true
 clap.workspace = true
 tracing.workspace = true
