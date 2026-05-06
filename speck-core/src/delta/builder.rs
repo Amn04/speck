@@ -129,23 +129,23 @@ impl DeltaBuilder {
     
     fn coalesce_copies(&self, ops: Vec<Op>) -> Vec<Op> {
         let mut result = Vec::with_capacity(ops.len());
-        
+
         for op in ops {
             if let Some(last) = result.last_mut() {
-                match (last, op) {
-                    (Op::Copy { src_offset, length }, Op::Copy { 
-                        src_offset: next_src, 
-                        length: next_len 
+                match (last, &op) {
+                    (Op::Copy { src_offset, length }, Op::Copy {
+                        src_offset: next_src,
+                        length: next_len,
                     }) => {
                         // Check if adjacent in both source and destination
-                        if *src_offset + *length == next_src {
-                            *length += next_len;
+                        if *src_offset + *length == *next_src {
+                            *length += *next_len;
                             continue;
                         }
                     }
                     (Op::Insert { data }, Op::Insert { data: next_data }) => {
                         if data.len() + next_data.len() <= MAX_HUNK_SIZE {
-                            data.extend_from_slice(&next_data);
+                            data.extend_from_slice(next_data);
                             continue;
                         }
                     }
@@ -154,7 +154,7 @@ impl DeltaBuilder {
             }
             result.push(op);
         }
-        
+
         result
     }
 }

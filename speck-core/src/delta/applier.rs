@@ -39,7 +39,8 @@ impl DeltaApplier {
             )));
         }
         
-        let mut result = Vec::with_capacity(delta.target_size.min(self.buffer_size * 10) as usize);
+        let capacity = (self.buffer_size * 10).min(delta.target_size as usize);
+        let mut result = Vec::with_capacity(capacity);
         
         for op in &delta.ops {
             match op {

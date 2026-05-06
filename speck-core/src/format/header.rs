@@ -25,7 +25,7 @@ pub struct ModuleHeader {
 impl Default for ModuleHeader {
     fn default() -> Self {
         Self {
-            version: super::CURRENT_MODULE_VERSION,
+            version: crate::CURRENT_MODULE_VERSION,
             entry_offset: 0,
             flags: 0,
             monotonic_version: 0,

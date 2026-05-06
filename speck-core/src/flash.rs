@@ -75,12 +75,13 @@ impl Flash {
     
     /// Create with custom configuration
     pub fn with_config(config: FlashConfig) -> Self {
-        let size = config.page_size * config.num_pages;
+        let num_pages = config.num_pages;
+        let size = config.page_size * num_pages;
         Self {
             config,
             data: vec![0xFF; size],
-            erase_counts: vec![0; config.num_pages],
-            erased: vec![true; config.num_pages],
+            erase_counts: vec![0; num_pages],
+            erased: vec![true; num_pages],
         }
     }
     

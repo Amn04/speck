@@ -5,7 +5,10 @@ edition.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "CLI tool for Speck package management"
+description = "CLI tool for signing and verifying firmware with Speck"
+readme = "../README.md"
+keywords = ["cli", "firmware", "embedded", "ota", "signing"]
+categories = ["command-line-utilities", "development-tools"]
 rust-version.workspace = true
 
 [[bin]]
@@ -20,6 +23,7 @@ tracing.workspace = true
 tracing-subscriber.workspace = true
 hex.workspace = true
 serde.workspace = true
+serde_json.workspace = true
 toml.workspace = true
 chrono.workspace = true
 memmap2.workspace = true
