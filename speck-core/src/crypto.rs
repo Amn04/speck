@@ -134,12 +134,12 @@ impl KeyPair {
         let signature = self.sign(&module.code);
         module.signature = signature.to_bytes();
         module.public_key = self.public().to_bytes();
-        module.flags |= format::FLAG_SIGNED;
+        module.header.flags |= format::FLAG_SIGNED;
     }
-    
+
     /// Verify a module using embedded public key
     pub fn verify_module(module: &Module) -> Result<()> {
-        if module.flags & format::FLAG_SIGNED == 0 {
+        if module.header.flags & format::FLAG_SIGNED == 0 {
             return Err(Error::VerificationFailed {
                 details: "module is not signed".into(),
             });

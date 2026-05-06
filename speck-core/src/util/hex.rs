@@ -12,10 +12,6 @@ impl HexExt for [u8] {
     fn to_hex(&self) -> String {
         self.iter().map(|b| format!("{:02x}", b)).collect()
     }
-    
-    fn from_hex(_s: &str) -> Result<Self, HexError> {
-        unimplemented!("use Vec<u8>::from_hex")
-    }
 }
 
 impl HexExt for Vec<u8> {
