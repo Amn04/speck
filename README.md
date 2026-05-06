@@ -1,6 +1,6 @@
 # Speck
 
-[![CI](https://github.com/yourorg/speck/actions/workflows/ci.yml/badge.svg)](https://github.com/yourorg/speck/actions)
+[![CI](https://github.com/Amn04/speck/actions/workflows/ci.yml/badge.svg)](https://github.com/Amn04/speck/actions)
 [![Crates.io](https://img.shields.io/crates/v/speck-core.svg)](https://crates.io/crates/speck-core)
 [![Documentation](https://docs.rs/speck-core/badge.svg)](https://docs.rs/speck-core)
 
