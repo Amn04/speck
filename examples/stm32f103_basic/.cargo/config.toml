@@ -1,0 +1,22 @@
+[target.thumbv7m-none-eabi]
+# Uncomment ONE of these runners:
+
+# Option 1: probe-run (recommended)
+runner = "probe-run --chip STM32F103C8"
+
+# Option 2: cargo-embed
+# runner = "cargo embed --release"
+
+# Option 3: OpenOCD
+# runner = "arm-none-eabi-gdb -q -x openocd.gdb"
+
+rustflags = [
+  "-C", "link-arg=-Tmemory.x",
+  "-C", "link-arg=-Tlink.x",
+]
+
+[build]
+target = "thumbv7m-none-eabi"
+
+[env]
+DEFMT_LOG = "info"

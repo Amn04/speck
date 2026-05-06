@@ -1,0 +1,20 @@
+[package]
+name = "stm32f103_basic"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7"
+panic-halt = "0.2"
+stm32f1xx-hal = { version = "0.10", features = ["stm32f103", "rt", "medium"] }
+speck-core = { path = "../../core", default-features = false, features = ["no-alloc"] }
+
+# Logging
+defmt = "0.3"
+defmt-rtt = "0.4"
+
+[profile.release]
+opt-level = 'z'
+lto = true
+codegen-units = 1

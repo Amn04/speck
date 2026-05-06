@@ -1,0 +1,40 @@
+{
+  "entry_point": "speck-cli/src/main.rs",
+  "dependencies": [
+    "ed25519-dalek",
+    "rand",
+    "sha2",
+    "digest",
+    "crc32fast",
+    "serde",
+    "thiserror",
+    "anyhow",
+    "clap",
+    "tracing",
+    "tracing-subscriber",
+    "chrono",
+    "memmap2",
+    "toml",
+    "hex"
+  ],
+  "test_command": "cargo test --all",
+  "setup_instructions": "1. Install Rust 1.70+ via rustup\n2. Clone repository: git clone <repo-url>\n3. Build: cargo build --release\n4. Install locally: cargo install --path speck-cli\n5. Run tests: cargo test --all\n6. Generate keys: speck keygen --output my.key\n7. Sign firmware: speck sign firmware.bin signed.spk --key my.key",
+  "key_improvements": [
+    "Proper error handling with thiserror/anyhow instead of String errors",
+    "Structured logging with tracing for observability",
+    "Advanced delta algorithm with COPY/INSERT operations vs simple byte diff",
+    "Transaction journaling for atomic flash updates",
+    "Wear leveling policies for flash longevity",
+    "Anti-rollback protection with monotonic version counters",
+    "CRC32 integrity checks alongside signatures",
+    "Modular workspace architecture (core + cli)",
+    "Comprehensive CLI with clap derive macros",
+    "Full test coverage including integration tests",
+    "CI/CD pipeline with GitHub Actions",
+    "Benchmark infrastructure",
+    "no_std support preparation for embedded targets",
+    "Streaming parsers for memory-constrained environments",
+    "Hardware revision locking for compatibility"
+  ],
+  "architecture_notes": "Workspace-based Rust project with two crates: speck-core (library, no_std ready) and speck-cli (application). Core uses layered architecture: crypto (ed25519), format (module structure), delta (binary diff), flash (NOR simulation), storage (transactions/wear leveling). CLI provides ergonomic interface with subcommands for keygen, sign, verify, delta, apply, flash ops, and storage management. Designed for 64KB flash MCUs with streaming support for large modules."
+}

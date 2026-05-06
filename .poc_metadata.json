@@ -1,0 +1,9 @@
+{
+  "entry_point": "src/main.rs",
+  "dependencies": [
+    "ed25519-dalek 2.1",
+    "rand 0.8"
+  ],
+  "test_command": "cargo test",
+  "notes": "The implementation demonstrates core concepts: Ed25519 signing/verification of code modules, naive but functional delta compression, and flash page lifecycle simulation. The module format is designed to be parsed by constrained devices (header is fixed-size, little-endian). For production use on actual microcontrollers, the delta algorithm should be replaced with a block-based scheme (e.g., bsdiff-lite or heat-shrink) and flash operations must integrate with HAL drivers."
+}
